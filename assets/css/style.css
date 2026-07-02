@@ -1,0 +1,954 @@
+/* =========================================
+   VOLUNTEER MANAGEMENT SYSTEM MAIN CSS
+   FINAL UNIFORM THESIS SAFE VERSION
+========================================= */
+
+:root{
+    --primary:#014BAA;
+    --primary-dark:#013b88;
+    --bg:#f5f6fa;
+    --white:#ffffff;
+    --border:#dcdfe6;
+    --text:#333;
+    --muted:#777;
+    --green:#16a34a;
+    --red:#dc2626;
+    --yellow:#d97706;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+}
+
+/* ================= LAYOUT ================= */
+.layout{
+    display:flex;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    width:230px;
+    background:var(--primary);
+    color:#fff;
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    transition:all .3s ease;
+    overflow:hidden;              /* VERY IMPORTANT */
+    z-index:999;
+}
+
+.sidebar.collapsed{
+    width:70px;
+}
+
+/* header */
+.sidebar-header{
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    min-height:65px;
+}
+
+.sidebar.collapsed .sidebar-header{
+    justify-content:center;
+}
+
+.sidebar.collapsed .sidebar-header h2{
+    display:none;
+}
+
+#toggleBtn{
+    background:none;
+    border:none;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* menu */
+.sidebar-menu{
+    list-style:none;
+    padding-top:10px;
+    min-height:calc(100vh - 70px);
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar-menu li{
+    width:100%;
+}
+
+.sidebar-menu li a{
+    display:block;
+    width:100%;
+    padding:13px 18px;
+    color:white;
+    text-decoration:none;
+    border-left:4px solid transparent;
+    font-size:14px;
+    white-space:nowrap;
+    overflow:hidden;
+    transition:all .3s ease;
+}
+
+.sidebar-menu li a:hover{
+    background:rgba(255,255,255,0.10);
+}
+
+.sidebar-menu li a.active{
+    background:rgba(255,255,255,0.15);
+    border-left:4px solid white;
+    font-weight:bold;
+}
+
+.logout-item{
+    margin-top:auto;
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+
+/* COLLAPSED MENU */
+.sidebar.collapsed .sidebar-menu li a{
+    font-size:0;
+    padding:16px 0;
+    text-align:center;
+    border-left:none;
+}
+
+.sidebar.collapsed .logout-item a{
+    font-size:0;
+    padding:16px 0;
+}
+
+/* MAIN SHIFT */
+.main{
+    margin-left:230px;
+    width:calc(100% - 230px);
+    transition:all .3s ease;
+}
+
+.sidebar.collapsed ~ .main{
+    margin-left:70px;
+    width:calc(100% - 70px);
+}
+
+/* ================= MAIN ================= */
+.main{
+    margin-left:230px;
+    width:calc(100% - 230px);
+    transition:0.3s;
+}
+
+.sidebar.collapsed ~ .main{
+    margin-left:70px;
+    width:calc(100% - 70px);
+}
+
+/* ================= TOPBAR ================= */
+.topbar{
+    background:#fff;
+    padding:15px 20px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.topbar h3{
+    font-size:20px;
+}
+
+.topbar-user{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.topbar-avatar{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:var(--primary);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.topbar-name{
+    font-size:14px;
+    font-weight:bold;
+}
+
+.role-badge{
+    font-size:11px;
+    color:var(--muted);
+}
+
+/* ================= CONTAINER ================= */
+.container{
+    padding:20px;
+}
+
+/* ================= UNIVERSAL CARD ================= */
+.card{
+    background:#fff;
+    padding:20px;
+    margin-bottom:20px;
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+.card-header,
+.report-section-header{
+    margin-bottom:18px;
+}
+
+.card-header h3,
+.report-section-header h3{
+    font-size:21px;
+    color:#2c3e50;
+    margin-bottom:4px;
+}
+
+.card-header p,
+.report-section-header p{
+    font-size:14px;
+    color:var(--muted);
+}
+
+.card-header a{
+    text-decoration:none;
+    color:var(--primary);
+    font-size:13px;
+}
+
+/* ================= REPORT MASTER HEADER ================= */
+.report-master-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.report-master-header h2{
+    color:#2c3e50;
+    margin-bottom:5px;
+}
+
+/* ================= UNIVERSAL STATS ================= */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.report-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.admin-report-stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+/* ================= DASHBOARD STATS GRID ================= */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(190px,1fr));
+    gap:18px;
+    margin-bottom:22px;
+}
+
+.stats-5{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+}
+
+.stat-box{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px 18px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.04);
+    min-height:110px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.stat-box h2{
+    margin:0;
+    font-size:30px;
+    color:var(--primary);
+    font-weight:700;
+    line-height:1.2;
+}
+
+.stat-box p{
+    margin-top:8px;
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.4;
+}
+
+/* responsive fallback */
+@media(max-width:1200px){
+    .stats-5{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:800px){
+    .stats-5{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:500px){
+    .stats-5{
+        grid-template-columns:1fr;
+    }
+}
+/* ================= TABLE ================= */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+    background:#fff;
+}
+
+table th{
+    background:#f4f6f9;
+    padding:13px 12px;
+    text-align:left;
+    font-size:14px;
+    border-bottom:1px solid #ddd;
+}
+
+table td{
+    padding:13px 12px;
+    font-size:14px;
+    border-bottom:1px solid #eee;
+}
+
+table tr:hover{
+    background:#fafafa;
+}
+
+/* ================= FORM ================= */
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid var(--border);
+    border-radius:5px;
+    margin-top:5px;
+    margin-bottom:12px;
+}
+
+.form-row{
+    display:flex;
+    gap:15px;
+}
+
+.form-group{
+    flex:1;
+}
+
+/* ================= BUTTON ================= */
+.btn{
+    padding:9px 14px;
+    border:none;
+    cursor:pointer;
+    font-size:13px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.btn-primary{ background:var(--primary); color:#fff; }
+.btn-success{ background:var(--green); color:#fff; }
+.btn-danger{ background:var(--red); color:#fff; }
+.btn-warning{ background:var(--yellow); color:#fff; }
+
+/* ================= BADGES ================= */
+.badge{
+    padding:5px 9px;
+    font-size:12px;
+    color:#fff;
+    border-radius:4px;
+}
+
+.badge-approved{ background:var(--green); }
+.badge-pending{ background:var(--yellow); }
+.badge-rejected{ background:var(--red); }
+.badge-vacant{
+    background:var(--primary);
+}
+
+/* ================= ALERT ================= */
+.alert{
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:6px;
+}
+
+.alert-success{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.alert-danger{
+    background:#fdecea;
+    color:#b91c1c;
+    border:1px solid #f5c2c7;
+}
+
+/* ================= REPORT TABS ================= */
+.report-tabs{
+    margin-bottom:20px;
+}
+
+.tab-btn{
+    background:#edf2f7;
+    border:none;
+    padding:10px 18px;
+    margin-right:8px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+}
+
+.tab-btn.active{
+    background:var(--primary);
+    color:#fff;
+}
+
+.report-section{
+    display:none;
+}
+
+.report-section.active{
+    display:block;
+}
+
+/* ================= DASHBOARD GRID HELPERS ================= */
+.stats-3{
+    grid-template-columns:repeat(3,1fr);
+}
+
+.dashboard-half{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:20px;
+}
+
+/* ================= CHARTS ================= */
+.charts-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.chart-card{
+    background:#fff;
+    border:1px solid #ddd;
+    padding:15px;
+    border-radius:8px;
+    height:320px;
+    overflow:hidden;
+}
+
+.chart-card h4{
+    margin-bottom:10px;
+    font-size:15px;
+    color:#2c3e50;
+    font-weight:600;
+    text-align:center;
+}
+
+.chart-card canvas{
+    width:100% !important;
+    height:250px !important;
+    max-height:250px !important;
+}
+
+/* ================= LOGIN / APPLY ================= */
+.login-wrapper{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#eef2ff;
+}
+
+.login-box{
+    width:360px;
+    background:#fff;
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:5px;
+    color:var(--primary);
+}
+
+.apply-wrapper{
+    width:800px;
+    margin:30px auto;
+    background:#fff;
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+/* ================= CERTIFICATE BUTTONS ================= */
+.certificate-btn,
+.applicant-btn{
+    display:inline-block;
+    padding:8px 12px;
+    text-decoration:none;
+    font-size:13px;
+    border-radius:5px;
+}
+
+.certificate-btn{
+    background:#f1f1f1;
+    color:#333;
+}
+
+.applicant-btn{
+    display:inline-block;
+    background:#014BAA;
+    color:#fff;
+    padding:8px 14px;
+    border-radius:5px;
+    text-decoration:none;
+    font-size:13px;
+    white-space:nowrap;
+}
+
+/* ================= PRINT ================= */
+@media print{
+    .sidebar,
+    .topbar,
+    .report-tabs,
+    .btn,
+    .no-print{
+        display:none !important;
+    }
+
+    .main{
+        margin:0;
+        width:100%;
+    }
+
+    body{
+        background:#fff;
+    }
+
+    .card{
+        border:none;
+        box-shadow:none;
+    }
+}
+/* EVENT PAGE HEADER */
+.event-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    gap:15px;
+    flex-wrap:nowrap;
+}
+.header-text h3{
+    margin:0;
+    font-size:22px;
+    color:#2c3e50;
+}
+
+.header-text p{
+    margin-top:5px;
+    font-size:14px;
+    color:#777;
+}
+
+/* LOGIN PAGE EXTRA */
+.login-subtitle{
+    text-align:center;
+    margin-bottom:20px;
+    color:#666;
+    font-size:14px;
+}
+
+.password-group{
+    position:relative;
+}
+
+.toggle-pass{
+    position:absolute;
+    right:12px;
+    top:37px;
+    font-size:12px;
+    color:var(--primary);
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.login-links{
+    margin-top:15px;
+    text-align:center;
+    font-size:13px;
+}
+
+.login-links a{
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* ================= REPORT / PAGE HEADER RIGHT BUTTON ================= */
+.report-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:nowrap;
+    width:100%;
+}
+
+.report-title{
+    flex:1;
+}
+
+.report-title h3{
+    margin:0;
+    font-size:22px;
+    color:#2c3e50;
+}
+
+.report-title p{
+    margin-top:5px;
+    font-size:14px;
+    color:var(--muted);
+}
+
+.report-header .btn{
+    white-space:nowrap;
+    align-self:center;
+}
+
+/* ================= TOP BACK BUTTON ================= */
+.page-top-back{
+    margin-bottom:15px;
+}
+
+.table-actions{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+}
+
+/* ================= VOLUNTEER EVENT CARDS ================= */
+
+.event-card-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.vol-event-card{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px;
+    background:#fff;
+}
+
+.vol-event-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    margin-bottom:10px;
+}
+
+.vol-event-top h4{
+    margin:0;
+    font-size:18px;
+    color:#2c3e50;
+}
+
+.org-name{
+    display:block;
+    margin-top:4px;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.vol-event-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    font-size:13px;
+    color:#555;
+    margin-bottom:12px;
+}
+
+.vol-event-desc{
+    font-size:14px;
+    color:#555;
+    line-height:1.5;
+    margin-bottom:14px;
+}
+
+.slot-label{
+    font-size:13px;
+    margin-bottom:6px;
+    color:#2c3e50;
+    font-weight:600;
+}
+
+.slot-bar{
+    width:100%;
+    height:9px;
+    background:#e9edf3;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:12px;
+}
+
+.slot-fill{
+    height:100%;
+    background:var(--primary);
+    border-radius:20px;
+}
+
+.vol-event-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.slot-note{
+    font-size:13px;
+    color:var(--muted);
+}
+
+/* ================= DASHBOARD WELCOME ================= */
+.dashboard-welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.dashboard-welcome h3{
+    margin:0;
+    font-size:24px;
+    color:#2c3e50;
+}
+
+.dashboard-welcome p{
+    margin-top:6px;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.dashboard-date{
+    font-size:14px;
+    color:var(--muted);
+    font-weight:600;
+}
+
+/* ================= REPORT PAGE ================= */
+.report-master-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.report-tabs{
+    display:flex;
+    gap:10px;
+    margin:20px 0;
+    flex-wrap:wrap;
+}
+
+.tab-btn{
+    padding:10px 18px;
+    border:none;
+    background:#e9eef7;
+    color:#2c3e50;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+}
+
+.tab-btn.active{
+    background:var(--primary);
+    color:#fff;
+}
+
+.report-section{
+    display:none;
+}
+
+.report-section.active{
+    display:block;
+}
+
+@media print{
+    .no-print,
+    .sidebar,
+    .topbar{
+        display:none !important;
+    }
+
+    .content{
+        margin:0 !important;
+        padding:0 !important;
+        width:100% !important;
+    }
+
+    .report-tabs{
+        display:none;
+    }
+
+    .report-section{
+        display:block !important;
+    }
+
+    .card{
+        box-shadow:none;
+        border:1px solid #ccc;
+    }
+}
+
+/* ================= APPLICANT ACTION STACK ================= */
+.action-stack{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.full-btn{
+    width:100%;
+    text-align:center;
+}
+
+.processed-badge{
+    display:block;
+    text-align:center;
+    padding:9px;
+    border-radius:8px;
+    font-size:12px;
+}
+
+/* better text muted */
+.text-muted{
+    color:#777;
+    font-size:12px;
+}
+
+.table-actions{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    min-width:125px;
+}
+
+.table-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    padding:8px 10px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:600;
+    color:#fff;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.table-btn:hover{
+    opacity:.85;
+}
+
+.applicant-btn{ 
+    display:inline-block;
+    background:#eef4ff;
+    color:#014BAA;
+    padding:6px 10px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.stats-4{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:20px;
+}
+
+@media(max-width:1200px){
+    .charts-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+    .charts-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* volunteer dashboard two cards */
+.dashboard-two-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:20px;
+    align-items:stretch;
+}
+
+.dashboard-two-grid .card{
+    margin-bottom:0;
+}
